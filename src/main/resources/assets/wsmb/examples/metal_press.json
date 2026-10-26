@@ -1,0 +1,115 @@
+{
+  "id": "metal_press",
+  "display_name": "Metal Press",
+  "enabled": true,
+  "type": "wsmb:processing",
+  "controller": {
+    "hardness": 3.5,
+    "resistance": 15.0
+  },
+  "structure": {
+    "orientation": "facing",
+    "legend": {
+      "C": "wsmb:machine_casing",
+      "P": "wsmb:machine_port",
+      "#": "controller",
+      "A": "air"
+    },
+    "layers": [
+      [
+        "CCC",
+        "CCC",
+        "CCC",
+        "CCC"
+      ],
+      [
+        "CCC",
+        "CAC",
+        "CAC",
+        "C#C"
+      ]
+    ]
+  },
+  "machine": {
+    "item_inputs": 2,
+    "item_outputs": 1,
+    "default_duration": 60,
+    "energy_capacity": 20000,
+    "energy_max_receive": 200,
+    "energy_per_tick": 20
+  },
+  "gui": {},
+  "jei": {
+    "enabled": true
+  },
+  "recipes": [
+    {
+      "id": "press_iron_block",
+      "inputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 9
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:iron_block",
+          "count": 1
+        }
+      ],
+      "duration": 80
+    },
+    {
+      "id": "press_gold_block",
+      "inputs": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 9
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:gold_block",
+          "count": 1
+        }
+      ],
+      "duration": 80
+    },
+    {
+      "id": "press_coal_block",
+      "inputs": [
+        {
+          "item": "minecraft:coal",
+          "count": 9
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:coal_block",
+          "count": 1
+        }
+      ],
+      "duration": 80
+    },
+    {
+      "id": "press_redstone_block",
+      "inputs": [
+        {
+          "item": "minecraft:redstone",
+          "count": 9
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:redstone_block",
+          "count": 1
+        }
+      ],
+      "duration": 80
+    }
+  ],
+  "power": {
+    "mode": "both",
+    "fuel_slots": 1
+  }
+}

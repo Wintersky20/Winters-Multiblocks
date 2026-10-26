@@ -1,0 +1,114 @@
+{
+  "id": "chemical_mixer",
+  "display_name": "Chemical Mixer",
+  "enabled": true,
+  "type": "wsmb:processing",
+  "controller": {
+    "hardness": 3.5,
+    "resistance": 15.0
+  },
+  "structure": {
+    "orientation": "facing",
+    "legend": {
+      "C": "wsmb:machine_casing",
+      "P": "wsmb:machine_port",
+      "#": "controller",
+      "A": "air",
+      "G": "minecraft:glass"
+    },
+    "layers": [
+      [
+        "CCC",
+        "CCC",
+        "CCC"
+      ],
+      [
+        "CCC",
+        "CAC",
+        "P#P"
+      ],
+      [
+        "CGC",
+        "GAG",
+        "CGC"
+      ],
+      [
+        "CCC",
+        "CCC",
+        "CCC"
+      ]
+    ]
+  },
+  "machine": {
+    "item_inputs": 1,
+    "item_outputs": 1,
+    "fluid_inputs": 2,
+    "fluid_outputs": 1,
+    "tank_capacity": 8000,
+    "default_duration": 100
+  },
+  "gui": {},
+  "jei": {
+    "enabled": true
+  },
+  "recipes": [
+    {
+      "id": "mix_obsidian",
+      "fluid_inputs": [
+        {
+          "fluid": "water",
+          "amount": 1000
+        },
+        {
+          "fluid": "lava",
+          "amount": 1000
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:obsidian",
+          "count": 1
+        }
+      ],
+      "duration": 120
+    },
+    {
+      "id": "mix_clay",
+      "inputs": [
+        {
+          "item": "minecraft:sand",
+          "count": 2
+        }
+      ],
+      "fluid_inputs": [
+        {
+          "fluid": "water",
+          "amount": 250
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:clay_ball",
+          "count": 2
+        }
+      ],
+      "duration": 60
+    },
+    {
+      "id": "melt_netherrack",
+      "inputs": [
+        {
+          "item": "minecraft:netherrack",
+          "count": 1
+        }
+      ],
+      "fluid_outputs": [
+        {
+          "fluid": "lava",
+          "amount": 250
+        }
+      ],
+      "duration": 80
+    }
+  ]
+}

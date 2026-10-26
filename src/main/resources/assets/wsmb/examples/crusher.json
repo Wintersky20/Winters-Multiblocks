@@ -1,0 +1,168 @@
+{
+  "id": "crusher",
+  "display_name": "Crusher",
+  "enabled": true,
+  "type": "wsmb:processing",
+  "controller": {
+    "hardness": 3.5,
+    "resistance": 15.0
+  },
+  "structure": {
+    "orientation": "facing",
+    "legend": {
+      "C": "wsmb:machine_casing",
+      "P": "wsmb:machine_port",
+      "#": "controller",
+      "A": "air"
+    },
+    "layers": [
+      [
+        "CCC",
+        "CCC",
+        "CCC"
+      ],
+      [
+        "CCC",
+        "CAC",
+        "P#P"
+      ],
+      [
+        "CCC",
+        "CCC",
+        "CCC"
+      ]
+    ]
+  },
+  "machine": {
+    "item_inputs": 1,
+    "item_outputs": 2,
+    "default_duration": 100
+  },
+  "gui": {},
+  "jei": {
+    "enabled": true
+  },
+  "recipes": [
+    {
+      "id": "crush_iron_ore",
+      "inputs": [
+        {
+          "item": "minecraft:iron_ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 2
+        }
+      ],
+      "duration": 120
+    },
+    {
+      "id": "crush_gold_ore",
+      "inputs": [
+        {
+          "item": "minecraft:gold_ore",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 2
+        }
+      ],
+      "duration": 140
+    },
+    {
+      "id": "crush_cobblestone",
+      "inputs": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:gravel",
+          "count": 1
+        }
+      ],
+      "duration": 40
+    },
+    {
+      "id": "crush_gravel",
+      "inputs": [
+        {
+          "item": "minecraft:gravel",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:sand",
+          "count": 1
+        }
+      ],
+      "duration": 40
+    },
+    {
+      "id": "crush_sandstone",
+      "inputs": [
+        {
+          "item": "minecraft:sandstone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:sand",
+          "count": 4
+        }
+      ],
+      "duration": 60
+    },
+    {
+      "id": "crush_stone",
+      "inputs": [
+        {
+          "item": "minecraft:stone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 1
+        }
+      ],
+      "duration": 40
+    }
+  ],
+  "render": {
+    "model": "wsmb:machine/crusher.obj",
+    "hide_structure": true,
+    "offset": [
+      0,
+      0,
+      0
+    ],
+    "scale": 1.0,
+    "flip_v": true
+  },
+  "upgrades": {
+    "slots": 2,
+    "stack_limit": 1,
+    "items": [
+      {
+        "item": "minecraft:flint",
+        "output": 1.5
+      },
+      {
+        "item": "minecraft:gunpowder",
+        "speed": 1.5
+      }
+    ]
+  }
+}

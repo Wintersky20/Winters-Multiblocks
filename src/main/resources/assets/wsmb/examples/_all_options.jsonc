@@ -1,0 +1,196 @@
+// =====================================================================================================
+//  WINTERS' MULTIBLOCKS (wsmb) - EVERY OPTION OF A MACHINE FILE, EXPLAINED
+// -----------------------------------------------------------------------------------------------------
+//  * This file is rewritten on every game start. Do not edit it - COPY it into
+//        config/wsmb/wsmb_multiblocks/   and rename it e.g. my_machine.json
+//    (the mod only loads *.json files from that folder, one machine per file).
+//  * Comments (// and /* */) are allowed in machine files. Remove "enabled": false below to activate it.
+//  * Everything marked [optional] can be deleted; the default (shown) is used instead.
+//  * Invalid files never crash the game: the problem is written to the log with the prefix [wsmb].
+// =====================================================================================================
+{
+  // ---------------------------------------------------------------- identity
+  "id": "example_machine",              // unique, only a-z 0-9 _ ; used by GroovyScript as mods.wsmb.example_machine
+  "display_name": "Example Machine",    // [optional] name of the controller item/block and GUI title (default: id)
+  "enabled": false,                     // [optional] false = file is ignored
+  "type": "wsmb:processing",            // [optional] behavior id. Other mods can register their own via WSMBApi.registerBehavior
+
+  "controller": {                       // [optional] the controller block
+    "registry_name": "example_machine_controller", // path only, namespace is always wsmb
+    "hardness": 3.5,
+    "resistance": 15.0,
+    "light_level": 0                    // 0-15
+  },
+
+  // ---------------------------------------------------------------- the multiblock shape
+  "structure": {
+    // "facing": the pattern rotates with the controller (placed facing you).  "any": any of the 4 rotations is accepted.
+    "orientation": "facing",
+
+    // Every character used in "layers" must be defined here (a space in a row means "don't care").
+    //   "modid:block"                 exact block
+    //   "modid:block[prop=value,...]" block with block-state properties, e.g. "minecraft:stone[variant=andesite]"
+    //   ["a:b", "c:d"]               list of alternatives - any of them is fine
+    //   "*"                           any block        "air"  empty space        "controller"  the controller (exactly ONE)
+    "legend": {
+      "C": ["wsmb:machine_casing", "minecraft:iron_block"],
+      "P": "wsmb:machine_port",         // port: lets hoppers/pipes/cables reach the machine from this block
+      "G": "minecraft:glass",
+      "A": "air",
+      "#": "controller"
+    },
+
+    // layers[0] = BOTTOM layer. Inside a layer: rows go from the BACK to the FRONT (the last row is the front,
+    // where the controller usually is); inside a row: characters go LEFT to RIGHT as seen from the front.
+    "layers": [
+      ["CCC",
+       "CCC",
+       "CCC"],
+
+      ["CGC",
+       "CAC",
+       "P#P"],
+
+      ["CCC",
+       "CCC",
+       "CCC"]
+    ]
+  },
+
+  // ---------------------------------------------------------------- inventories, tanks, speed
+  "machine": {
+    "item_inputs": 2,          // input slots (0-27)
+    "item_outputs": 2,         // output slots (0-27)
+    "fluid_inputs": 1,         // input tanks (0-8)
+    "fluid_outputs": 1,        // output tanks (0-8)
+    "tank_capacity": 8000,     // mB per tank
+    "default_duration": 100,   // ticks, for recipes that don't set "duration"
+    "check_interval": 0,       // ticks between structure checks (0 = use wsmb.cfg value, default 20)
+
+    // Forge Energy (FE) - only used when power.mode is "energy" or "both"
+    "energy_capacity": 100000, // FE buffer
+    "energy_max_receive": 1000,// FE per tick accepted from cables (0 = capacity / 10)
+    "energy_per_tick": 40      // FE per tick while working, for recipes that don't set "energy_per_tick"
+  },
+
+  // ---------------------------------------------------------------- how the machine is powered
+  "power": {
+    // "none"   needs no power at all
+    // "energy" Forge Energy only (default when machine.energy_capacity > 0)
+    // "fuel"   solid fuel only (coal, charcoal, logs, planks, blaze rods ... anything that burns)
+    // "both"   uses FE when the buffer can pay for the tick, otherwise burns fuel
+    "mode": "both",
+    "fuel_slots": 1,             // 1-4 fuel slots. Hoppers/ports can insert fuel into them.
+    "fuel_consumption": 1.0,     // burn ticks used per working tick (2.0 = burns twice as fast)
+    "fuel_burn_multiplier": 1.0, // multiplies the burn time of EVERY fuel (0.5 = coal lasts half as long)
+    "use_vanilla_fuels": true,   // accept everything that burns in a vanilla furnace (including other mods' fuels)
+    // extra or overriding fuels. burn_time is in ticks (20 ticks = 1 second). Use "item" or "ore".
+    "fuels": [
+      { "item": "minecraft:blaze_rod", "burn_time": 4800 },
+      { "ore": "blockCoal", "burn_time": 16000 }
+    ]
+    // Fuel only burns while the machine is actually working.
+  },
+
+  // ---------------------------------------------------------------- upgrade slots
+  // Shown UNDER the progress bar (centred on it; up to 3 per row). They can NOT be reached by
+  // hoppers, pipes or ports - only players can put items in. Only items listed in "items" are accepted.
+  "upgrades": {
+    "slots": 2,                // 0-6
+    "stack_limit": 1,          // how many items fit in one upgrade slot (1-64); the effect is applied once per item
+    "items": [
+      // item/meta/nbt/ore select the item (any mod: use its registry name; "meta": "*" = any damage value;
+      // "nbt": "{key:1b}" requires exactly that NBT, handy for augments that differ only by NBT).
+      // Multipliers (all optional, 1.0 = no change). Several upgrades multiply with each other.
+      //   speed   working speed        (1.5 = 50% faster)
+      //   energy  FE use AND fuel use  (0.5 = half the power)
+      //   output  item/fluid output    (1.5 = +50%; fractional item amounts are rolled per craft)
+      { "item": "minecraft:flint",       "output": 1.5 },
+      { "item": "minecraft:redstone",    "speed": 1.5, "energy": 1.4 },
+      { "item": "minecraft:gold_nugget", "energy": 0.6 },
+      { "item": "somemod:augment", "meta": 3, "speed": 2.0 },
+      { "ore": "dustGlowstone", "speed": 1.25 }
+    ]
+  },
+
+  // ---------------------------------------------------------------- GUI (everything optional: a layout is generated)
+  // Coordinates are pixels from the top-left of the GUI. Slots: x,y of the ITEM (the frame is drawn 1px around it).
+  "gui": {
+    "texture": "wsmb:textures/gui/example.png", // 256x256 image used as background; without it a panel is drawn
+    "width": 176,
+    "height": 166,
+    "player_inventory_x": 8,
+    "player_inventory_y": 84,
+    "item_inputs":   [ {"x": 40, "y": 18}, {"x": 40, "y": 36} ],
+    "item_outputs":  [ {"x": 120, "y": 18}, {"x": 120, "y": 36} ],
+    "fuel_slots":    [ {"x": 9, "y": 73} ],            // default: left column, under the energy bar
+    "upgrade_slots": [ {"x": 75, "y": 52}, {"x": 93, "y": 52} ], // default: centred under the progress bar
+    "fluid_inputs":  [ {"x": 20, "y": 18, "w": 16, "h": 50} ],
+    "fluid_outputs": [ {"x": 150, "y": 18, "w": 16, "h": 50} ],
+    // Clicking the progress bar opens this machine's recipes in JEI. This is always on.
+    // "u"/"v" = position of the filled sprite in "texture" (leave out to draw a plain bar).
+    "progress_bar": { "x": 80, "y": 27, "w": 24, "h": 17, "u": 176, "v": 14 },
+    "energy_bar":   { "x": 9, "y": 18, "w": 10, "h": 50 },
+    "burn_bar":     { "x": 9, "y": 91, "w": 16, "h": 3 },
+    "status":       { "x": 162, "y": 7 }          // coloured light + text
+  },
+
+  // ---------------------------------------------------------------- JEI
+  "jei": {
+    "enabled": true,           // every machine gets its own JEI category automatically
+    "title": "Example Machine" // [optional] category title (default display_name)
+  },
+
+  // ---------------------------------------------------------------- 3D model drawn over the formed machine
+  // Remove the whole block for a normal block-built machine. See the README for the model coordinate system.
+  "render": {
+    "model": "wsmb:machine/crusher.obj", // .obj (+ .mtl next to it) or a vanilla JSON block model
+    "hide_structure": true,    // swap the real blocks for invisible proxies while formed (restored when broken)
+    "offset": [0, 0, 0],       // blocks, in model space
+    "scale": 1.0,
+    "flip_v": true             // OBJ only: flip texture V (true for Blender exports)
+  },
+
+  // ---------------------------------------------------------------- built-in recipes (optional)
+  // More recipes can be added/removed/changed with GroovyScript - see the bottom of this file.
+  "recipes": [
+    {
+      "id": "example_recipe",                         // [optional] needed if you want to remove/modify it later
+      "inputs": [
+        { "item": "minecraft:iron_ore", "count": 1 }, // item, optional "meta" (number or "*") and "nbt"
+        { "ore": "dustRedstone", "count": 2 }         // ore dictionary input
+      ],
+      "outputs": [
+        { "item": "minecraft:iron_ingot", "count": 2 }
+      ],
+      "fluid_inputs":  [ { "fluid": "water", "amount": 250 } ],
+      "fluid_outputs": [ { "fluid": "lava",  "amount": 100 } ],
+      "duration": 120,        // ticks [optional, default machine.default_duration]
+      "energy_per_tick": 40   // FE/t [optional, default machine.energy_per_tick]; not used by fuel-only machines
+    }
+  ]
+}
+
+/* =====================================================================================================
+   GROOVYSCRIPT  (Minecraft 1.12.2)   -  mods.wsmb.<machine_id>
+   Put scripts in <instance>/groovy/postInit/*.groovy
+
+   mods.wsmb.example_machine.recipeBuilder()
+       .id('my_recipe')                    // optional, needed for remove/modify
+       .input(item('minecraft:iron_ore'))
+       .input(ore('dustRedstone') * 2)
+       .output(item('minecraft:iron_ingot') * 2)
+       .fluidInput(fluid('water') * 250)
+       .fluidOutput(fluid('lava') * 100)
+       .duration(120)                      // ticks
+       .energy(40)                         // FE per tick
+       .register()
+
+   mods.wsmb.example_machine.remove('example_recipe')                    // by id
+   mods.wsmb.example_machine.removeByOutput(item('minecraft:iron_ingot'))
+   mods.wsmb.example_machine.removeByInput(item('minecraft:iron_ore'))
+   mods.wsmb.example_machine.removeAll()
+   mods.wsmb.example_machine.modify('example_recipe').duration(60).register()  // change an existing recipe
+
+   Script changes are undone by /gs reload and JEI is refreshed automatically.
+   ===================================================================================================== */

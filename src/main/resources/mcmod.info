@@ -1,0 +1,10 @@
+[{
+  "modid": "wsmb",
+  "name": "Winters' Multiblocks",
+  "description": "Standalone JSON-driven multiblock machine API with JEI and GroovyScript support.",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["WSMB Team"],
+  "credits": "Concept inspired by Techguns2-CE multiblocks (no code or dependency).",
+  "useDependencyInformation": false
+}]

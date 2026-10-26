@@ -1,0 +1,111 @@
+{
+  "id": "assembler",
+  "display_name": "Assembler",
+  "enabled": true,
+  "type": "wsmb:processing",
+  "controller": {
+    "hardness": 3.5,
+    "resistance": 15.0
+  },
+  "structure": {
+    "orientation": "facing",
+    "legend": {
+      "C": "wsmb:machine_casing",
+      "P": "wsmb:machine_port",
+      "#": "controller",
+      "A": "air"
+    },
+    "layers": [
+      [
+        "CCCCC",
+        "CCCCC",
+        "CCCCC"
+      ],
+      [
+        "CCCCC",
+        "CAAAC",
+        "PC#CP"
+      ],
+      [
+        "CCCCC",
+        "CCCCC",
+        "CCCCC"
+      ]
+    ]
+  },
+  "machine": {
+    "item_inputs": 3,
+    "item_outputs": 1,
+    "energy_capacity": 100000,
+    "energy_max_receive": 1000,
+    "energy_per_tick": 40,
+    "default_duration": 100
+  },
+  "gui": {},
+  "jei": {
+    "enabled": true
+  },
+  "recipes": [
+    {
+      "id": "assemble_hopper",
+      "inputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 5
+        },
+        {
+          "item": "minecraft:chest",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:hopper",
+          "count": 1
+        }
+      ],
+      "duration": 80,
+      "energy_per_tick": 40
+    },
+    {
+      "id": "assemble_dispenser",
+      "inputs": [
+        {
+          "item": "minecraft:cobblestone",
+          "count": 7
+        },
+        {
+          "item": "minecraft:bow",
+          "count": 1
+        },
+        {
+          "item": "minecraft:redstone",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:dispenser",
+          "count": 1
+        }
+      ],
+      "duration": 120,
+      "energy_per_tick": 60
+    }
+  ],
+  "upgrades": {
+    "slots": 2,
+    "stack_limit": 4,
+    "items": [
+      {
+        "item": "minecraft:redstone",
+        "speed": 1.1,
+        "energy": 1.05
+      },
+      {
+        "item": "minecraft:iron_nugget",
+        "energy": 0.9
+      }
+    ]
+  }
+}

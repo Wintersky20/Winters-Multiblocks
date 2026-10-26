@@ -1,0 +1,8 @@
+{
+  "parent": "block/orientable",
+  "textures": {
+    "top": "wsmb:blocks/machine_casing",
+    "side": "wsmb:blocks/machine_casing",
+    "front": "wsmb:blocks/controller_front_on"
+  }
+}

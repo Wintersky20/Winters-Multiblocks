@@ -1,0 +1,9 @@
+newmtl casing
+Kd 1 1 1
+map_Kd wsmb:blocks/machine_casing
+newmtl dark
+Kd 1 1 1
+map_Kd wsmb:blocks/machine_port
+newmtl front
+Kd 1 1 1
+map_Kd wsmb:blocks/controller_front_on

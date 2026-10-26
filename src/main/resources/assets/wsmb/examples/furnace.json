@@ -1,0 +1,146 @@
+{
+  "id": "furnace",
+  "display_name": "Industrial Furnace",
+  "enabled": true,
+  "type": "wsmb:processing",
+  "controller": {
+    "hardness": 3.5,
+    "resistance": 15.0
+  },
+  "structure": {
+    "orientation": "facing",
+    "legend": {
+      "C": [
+        "wsmb:machine_casing",
+        "minecraft:iron_block"
+      ],
+      "P": "wsmb:machine_port",
+      "#": "controller",
+      "A": "air"
+    },
+    "layers": [
+      [
+        "CCC",
+        "CCC",
+        "CCC"
+      ],
+      [
+        "CCC",
+        "CAC",
+        "C#C"
+      ],
+      [
+        "CCC",
+        "CCC",
+        "CCC"
+      ]
+    ]
+  },
+  "machine": {
+    "item_inputs": 2,
+    "item_outputs": 2,
+    "default_duration": 80
+  },
+  "gui": {},
+  "jei": {
+    "enabled": true
+  },
+  "recipes": [
+    {
+      "id": "smelt_iron_ore",
+      "inputs": [
+        {
+          "ore": "oreIron",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:iron_ingot",
+          "count": 1
+        }
+      ],
+      "duration": 60
+    },
+    {
+      "id": "smelt_gold_ore",
+      "inputs": [
+        {
+          "ore": "oreGold",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:gold_ingot",
+          "count": 1
+        }
+      ],
+      "duration": 60
+    },
+    {
+      "id": "smelt_sand",
+      "inputs": [
+        {
+          "item": "minecraft:sand",
+          "count": 1
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:glass",
+          "count": 1
+        }
+      ],
+      "duration": 50
+    },
+    {
+      "id": "smelt_clay",
+      "inputs": [
+        {
+          "item": "minecraft:clay_ball",
+          "count": 4
+        }
+      ],
+      "outputs": [
+        {
+          "item": "minecraft:brick",
+          "count": 4
+        }
+      ],
+      "duration": 80
+    }
+  ],
+  "power": {
+    "mode": "fuel",
+    "fuel_slots": 1,
+    "fuel_consumption": 1.0,
+    "fuel_burn_multiplier": 1.0,
+    "use_vanilla_fuels": true,
+    "fuels": [
+      {
+        "item": "minecraft:blaze_rod",
+        "burn_time": 4800
+      },
+      {
+        "ore": "blockCoal",
+        "burn_time": 16000
+      }
+    ]
+  },
+  "upgrades": {
+    "slots": 1,
+    "stack_limit": 1,
+    "items": [
+      {
+        "item": "minecraft:redstone",
+        "speed": 1.5,
+        "energy": 1.4
+      },
+      {
+        "item": "minecraft:gold_nugget",
+        "energy": 0.6
+      }
+    ]
+  }
+}

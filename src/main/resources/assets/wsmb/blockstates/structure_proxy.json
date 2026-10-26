@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "wsmb:structure_proxy"
+    }
+  }
+}
