@@ -1,0 +1,1 @@
+- Add the option to reloading the groovy script recipe with /gs reload.
